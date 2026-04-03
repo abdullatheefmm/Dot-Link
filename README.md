@@ -40,15 +40,17 @@ pip install pyttsx3
 
 ```
 project/
-├── main.py                          # Main application
-├── data_collection.py               # Data collection for ML training
-├── train_model.py                   # Model training script
+├── check_setup.py                   # Setup verification script
+├── run.ps1                          # Easy-run shortcut
 ├── app/
+│   ├── main.py                      # Main application
+│   ├── data_collection.py           # Data collection for ML training
+│   ├── train_model.py               # Model training script
 │   └── utils/
 │       ├── blink_classifier.py      # ML classifier wrapper
 │       ├── morse_utils.py           # Morse decoder
 │       └── predictor.py             # Word prediction
-├── data/
+├── app/data/
 │   ├── raw/                         # Collected blink data
 │   ├── models/                      # Trained ML models
 │   └── calibration_config.json      # User calibration settings
@@ -60,7 +62,7 @@ project/
 ### Step 1: Data Collection (Required for ML)
 
 ```bash
-python data_collection.py
+python -m app.data_collection
 ```
 
 **Follow the interactive prompts:**
@@ -81,7 +83,7 @@ python data_collection.py
 ### Step 2: Train the Model
 
 ```bash
-python train_model.py
+python -m app.train_model
 ```
 
 **Training Options:**
@@ -102,7 +104,9 @@ python train_model.py
 ### Step 3: Run the Application
 
 ```bash
-python main.py
+python -m app.main
+# OR run using Windows shortcut:
+.\run.ps1
 ```
 
 **First-time Setup (Recommended):**
@@ -218,7 +222,7 @@ Calibration personalizes the system for **maximum accuracy**.
 ### "No ML model found"
 **Solution:** Run training first
 ```bash
-python train_model.py
+python -m app.train_model
 ```
 
 ### Low ML Accuracy (<70%)
@@ -313,14 +317,14 @@ Edit in `train_model.py` → `augment_data()`:
 ### Cross-Validation
 Test model stability across different data splits:
 ```bash
-python train_model.py
+python -m app.train_model
 # Choose option 3: Full training
 ```
 
 ### Data Visualization
 Analyze data quality after collection:
 ```python
-# In data_collection.py
+# In app/data_collection.py
 collector.visualize_session_data(blinks, 'DOT')
 ```
 
@@ -334,7 +338,7 @@ collector.visualize_session_data(blinks, 'DOT')
 Check saved model details:
 ```python
 import json
-with open('data/models/model_metadata.json', 'r') as f:
+with open('app/data/models/model_metadata.json', 'r') as f:
     metadata = json.load(f)
     print(metadata)
 ```
@@ -397,14 +401,14 @@ MODE_SELECTION → (hold 5s) → SYSTEM_OFF
 
 ### Key Classes
 
-#### `VideoBlinkCollector` (data_collection.py)
+#### `VideoBlinkCollector` (app/data_collection.py)
 - Records video sessions
 - Extracts EAR timeline
 - Detects and classifies blinks
 - Validates data quality
 - Generates visualizations
 
-#### `BlinkModelTrainer` (train_model.py)
+#### `BlinkModelTrainer` (app/train_model.py)
 - Loads raw data
 - Preprocesses sequences
 - Augments data
@@ -418,13 +422,13 @@ MODE_SELECTION → (hold 5s) → SYSTEM_OFF
 - Classifies blinks
 - Returns confidence scores
 
-#### `CalibrationManager` (main.py)
+#### `CalibrationManager` (app/main.py)
 - Collects user-specific data
 - Calculates optimal thresholds
 - Saves/loads calibration
 - Validates settings
 
-#### `PracticeMode` (main.py)
+#### `PracticeMode` (app/main.py)
 - Interactive testing
 - Real-time feedback
 - Accuracy reporting
@@ -533,13 +537,15 @@ A: Absolutely! Adapt for gaming, accessibility, etc.
 
 ```bash
 # Data collection
-python data_collection.py
+python -m app.data_collection
 
 # Model training
-python train_model.py
+python -m app.train_model
 
 # Run application
-python main.py
+python -m app.main
+# OR run using Windows shortcut:
+.\run.ps1
 
 # Check Python version
 python --version

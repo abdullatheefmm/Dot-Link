@@ -36,3 +36,6 @@ app/data/processed/
 app/data/models/
 *.sqlite3
 *.db
+
+# Documents
+*.docx
